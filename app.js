@@ -1,4 +1,3 @@
-
 const header = document.querySelector("[data-header]");
 const toggle = document.querySelector("[data-menu-toggle]");
 const nav = document.querySelector("[data-nav]");
@@ -15,10 +14,10 @@ if (header && toggle && nav) {
     if (!open && restoreFocus) toggle.focus();
   };
   toggle.addEventListener("click", () => setMenuState(!isOpen()));
-  nav.addEventListener("click", event => {
+  nav.addEventListener("click", (event) => {
     if (event.target.closest("a") && isOpen()) setMenuState(false, true);
   });
-  document.addEventListener("keydown", event => {
+  document.addEventListener("keydown", (event) => {
     if (!isOpen()) return;
     if (event.key === "Escape") {
       setMenuState(false, true);
@@ -26,7 +25,8 @@ if (header && toggle && nav) {
     }
     if (event.key !== "Tab") return;
     const links = [toggle, ...nav.querySelectorAll("a[href]")];
-    const first = links[0], last = links[links.length - 1];
+    const first = links[0],
+      last = links[links.length - 1];
     if (event.shiftKey && document.activeElement === first) {
       event.preventDefault();
       last.focus();
@@ -35,10 +35,11 @@ if (header && toggle && nav) {
       first.focus();
     }
   });
-  desktop.addEventListener("change", event => {
+  desktop.addEventListener("change", (event) => {
     if (event.matches) setMenuState(false);
   });
-  const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 12);
+  const updateHeader = () =>
+    header.classList.toggle("is-scrolled", window.scrollY > 12);
   window.addEventListener("scroll", updateHeader, { passive: true });
   updateHeader();
 }
@@ -61,51 +62,35 @@ if (stats.length > 1) {
   startStats();
 }
 
-const revealElements = document.querySelectorAll("[data-reveal], [data-reveal-group]");
+const revealElements = document.querySelectorAll(
+  "[data-reveal], [data-reveal-group]",
+);
 if (motion.matches || !("IntersectionObserver" in window)) {
-  revealElements.forEach(el => el.classList.add("is-revealed"));
+  revealElements.forEach((el) => el.classList.add("is-revealed"));
 } else {
-  const observer = new IntersectionObserver((entries, instance) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-revealed");
-      instance.unobserve(entry.target);
-    });
-  }, { threshold: 0.08 });
-  revealElements.forEach(el => observer.observe(el));
-  motion.addEventListener("change", event => {
+  const observer = new IntersectionObserver(
+    (entries, instance) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-revealed");
+        instance.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.08 },
+  );
+  revealElements.forEach((el) => observer.observe(el));
+  motion.addEventListener("change", (event) => {
     if (!event.matches) return;
-    revealElements.forEach(el => el.classList.add("is-revealed"));
+    revealElements.forEach((el) => el.classList.add("is-revealed"));
     observer.disconnect();
   });
 }
 document.documentElement.classList.add("js");
 
 /* ========================================
-   PRODUCTION RUNNING LINE — PAUSE CONTROL
-======================================== */
-document.querySelectorAll("[data-ticker]").forEach(ticker => {
-  const button = ticker.querySelector("[data-ticker-toggle]");
-  if (!button) return;
-
-  const updateControl = () => {
-    button.hidden = motion.matches;
-  };
-
-  button.addEventListener("click", () => {
-    const paused = ticker.classList.toggle("is-paused");
-    button.setAttribute("aria-pressed", String(paused));
-    button.setAttribute("aria-label", paused ? "Відновити бігучий рядок" : "Пауза бігучого рядка");
-  });
-
-  motion.addEventListener("change", updateControl);
-  updateControl();
-});
-
-/* ========================================
    OBJECTS — SCROLL-SNAP CAROUSEL
 ======================================== */
-document.querySelectorAll("[data-object-carousel]").forEach(carousel => {
+document.querySelectorAll("[data-object-carousel]").forEach((carousel) => {
   const track = carousel.querySelector("[data-object-track]");
   const controls = carousel.querySelector("[data-object-controls]");
   const prev = carousel.querySelector("[data-object-prev]");
@@ -121,23 +106,65 @@ document.querySelectorAll("[data-object-carousel]").forEach(carousel => {
     next.disabled = track.scrollLeft >= maxScroll() - 2;
   };
 
-  const move = direction => {
+  const move = (direction) => {
     const gap = parseFloat(getComputedStyle(track).columnGap) || 0;
     const step = cards[0].getBoundingClientRect().width + gap;
     const position = Math.round(track.scrollLeft / step);
     track.scrollTo({
       left: Math.max(0, Math.min(maxScroll(), (position + direction) * step)),
-      behavior: motion.matches ? "auto" : "smooth"
+      behavior: motion.matches ? "instant" : "smooth",
     });
   };
 
-  prev.addEventListener("click", () => move(-1));
-  next.addEventListener("click", () => move(1));
+  // Auto-advance independent of pointer hover, focus and observer callbacks.
+  // The interval is always armed; layout is measured on each tick.
+  const desktopCarousel = window.matchMedia("(min-width: 981px)");
+  let timer = null;
+  let touching = false;
+
+  const advance = () => {
+    if (document.hidden || touching || maxScroll() <= 2) return;
+    if (track.scrollLeft >= maxScroll() - 2) {
+      track.scrollTo({ left: 0, behavior: "instant" });
+    } else {
+      move(1);
+    }
+  };
+
+  const startAutoplay = () => {
+    window.clearInterval(timer);
+    timer = window.setInterval(advance, desktopCarousel.matches ? 1000 : 1000);
+  };
+
+  track.addEventListener("pointerdown", (event) => {
+    if (event.pointerType === "touch" || event.pointerType === "pen")
+      touching = true;
+  });
+  const finishTouch = () => {
+    if (!touching) return;
+    touching = false;
+    startAutoplay();
+  };
+  window.addEventListener("pointerup", finishTouch);
+  window.addEventListener("pointercancel", finishTouch);
+  window.addEventListener("blur", finishTouch);
+  desktopCarousel.addEventListener("change", startAutoplay);
+  document.addEventListener("visibilitychange", startAutoplay);
+
+  prev.addEventListener("click", () => {
+    move(-1);
+    startAutoplay();
+  });
+  next.addEventListener("click", () => {
+    move(1);
+    startAutoplay();
+  });
   track.addEventListener("scroll", updateControls, { passive: true });
-  track.addEventListener("keydown", event => {
+  track.addEventListener("keydown", (event) => {
     if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
     event.preventDefault();
     move(event.key === "ArrowLeft" ? -1 : 1);
+    startAutoplay();
   });
 
   if ("ResizeObserver" in window) {
@@ -148,39 +175,52 @@ document.querySelectorAll("[data-object-carousel]").forEach(carousel => {
   }
   controls.hidden = false;
   updateControls();
+  startAutoplay();
 });
 
 /* ========================================
    PROCESS — SCROLL-TRIGGERED TIMELINE
 ======================================== */
-document.querySelectorAll("[data-process]").forEach(section => {
+document.querySelectorAll("[data-process]").forEach((section) => {
   const list = section.querySelector(".process-list");
   const items = [...section.querySelectorAll(".process-item")];
-  if (!list || !items.length || motion.matches || !("IntersectionObserver" in window)) return;
+  if (
+    !list ||
+    !items.length ||
+    motion.matches ||
+    !("IntersectionObserver" in window)
+  )
+    return;
 
   // Only hide content after the animation can be initialized.
   section.classList.add("is-animated");
 
-  const listObserver = new IntersectionObserver((entries, instance) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      section.classList.add("is-visible");
-      instance.unobserve(entry.target);
-    });
-  }, { threshold: .15 });
+  const listObserver = new IntersectionObserver(
+    (entries, instance) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        section.classList.add("is-visible");
+        instance.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.15 },
+  );
 
-  const itemObserver = new IntersectionObserver((entries, instance) => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      entry.target.classList.add("is-visible");
-      instance.unobserve(entry.target);
-    });
-  }, { threshold: .2 });
+  const itemObserver = new IntersectionObserver(
+    (entries, instance) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-visible");
+        instance.unobserve(entry.target);
+      });
+    },
+    { threshold: 0.2 },
+  );
 
   listObserver.observe(list);
-  items.forEach(item => itemObserver.observe(item));
+  items.forEach((item) => itemObserver.observe(item));
 
-  motion.addEventListener("change", event => {
+  motion.addEventListener("change", (event) => {
     if (!event.matches) return;
     section.classList.remove("is-animated");
     listObserver.disconnect();
