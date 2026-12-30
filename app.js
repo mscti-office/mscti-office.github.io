@@ -133,7 +133,7 @@ document.querySelectorAll("[data-object-carousel]").forEach((carousel) => {
 
   const startAutoplay = () => {
     window.clearInterval(timer);
-    timer = window.setInterval(advance, desktopCarousel.matches ? 1000 : 1000);
+    timer = window.setInterval(advance, desktopCarousel.matches ? 2000 : 2000);
   };
 
   track.addEventListener("pointerdown", (event) => {
