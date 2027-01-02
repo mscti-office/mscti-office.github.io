@@ -30,7 +30,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
     
     <link rel="preload" as="image" href="../img/services/plants-20270102.webp" fetchpriority="high" />
-    <link rel="stylesheet" href="../style.css?v=20270102-white-review" />
+    <link rel="stylesheet" href="../style.css?v=20270102-service-article" />
     <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -145,7 +145,7 @@
   html:not(.js) .mobile-menu-links { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   html:not(.js) .mobile-menu-links > a { color: var(--color-primary); font-size: 14px; padding: 5px 0; opacity: 1; transform: none; border: 0; }
   html:not(.js) .mobile-menu-links > a span { font-size: 14px; }
-  html:not(.js) .service-hero { padding-top: 0; }
+  html:not(.js) .service-page main { padding-top: 0; }
 }
 </style></noscript>
   </head>
@@ -197,23 +197,39 @@
       </div>
     </header>
     <main id="main">
-      <section class="hero service-hero service-hero--plants" id="home" aria-labelledby="hero-title">
-        <img class="hero-image" src="../img/services/plants-20270102.webp" width="1152" height="864" alt="Цитрусові дерева з плодами та екзотичні рослини у світлому інтер’єрі" fetchpriority="high" decoding="async" />
-        <div class="hero-shade" aria-hidden="true"></div>
-        <div class="container hero-inner">
-          <div class="hero-copy">
-            <p class="hero-label"><span aria-hidden="true"></span><strong>Наші послуги</strong><span aria-hidden="true"></span></p>
-            <h1 id="hero-title">Цитрусові <span>та екзотичні рослини</span></h1>
-            <p class="lead">Відкрийте для себе світ незвичайних рослин, де поєднуються краса, екзотика та різноманіття природи. Цитрусові дерева, екзотичні плодові культури й декоративні рослини стануть особливою окрасою вашого дому, офісу або оригінальним подарунком.</p>
-            <p class="service-hero-partner">Послуга надається за участю наших партнерів.</p>
-            
-            <div class="actions">
-              <a class="button" href="tel:+380679616421">Безкоштовна консультація</a>
-            </div>
-            <a class="service-hero-back" href="../index.html#services"><svg width="48" height="14" viewBox="0 0 48 14" fill="none" aria-hidden="true"><path d="M47 7H2M8 1L2 7l6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Усі послуги</a>
+      <article class="section service-article" id="details" aria-labelledby="service-title">
+        <span id="home" class="service-top-anchor" aria-hidden="true"></span>
+        <div class="service-article-backdrop" aria-hidden="true">
+          <img class="service-article-image" src="../img/services/plants-20270102.webp" width="1152" height="864" alt="" fetchpriority="high" decoding="async" />
+        </div>
+        <div class="container">
+          <header class="section-head service-details-head">
+            <p class="eyebrow">Про послугу</p>
+            <h1 id="service-title">Цитрусові та екзотичні рослини</h1>
+            <p class="service-article-partner">Послуга надається за участю наших партнерів.</p>
+            <h2 id="details-title">Асортимент</h2>
+          </header>
+          <div class="service-detail-panel">
+            <ul class="service-detail-items">
+              <li>Лимони, мандарини, апельсини та інші цитрусові.</li>
+              <li>Екзотичні плодові дерева.</li>
+              <li>Тропічні та рідкісні рослини.</li>
+              <li>Декоративні й колекційні екземпляри.</li>
+              <li>Незвичайні рослини для дому, офісу та подарунків.</li>
+            </ul>
+          </div>
+          <div class="service-detail-intro service-article-info">
+            <p class="service-intro">Відкрийте для себе світ незвичайних рослин, де поєднуються краса, екзотика та різноманіття природи. Цитрусові дерева, екзотичні плодові культури й декоративні рослини стануть особливою окрасою вашого дому, офісу або оригінальним подарунком.</p>
+          </div>
+          <div class="service-detail-summary service-article-summary">
+            <p class="service-summary">Така рослина може стати справжньою окрасою вашого інтер’єру, додати йому індивідуальності, природної краси та особливої атмосфери!</p>
+          </div>
+          <div class="service-details-action service-article-actions">
+            <a class="button" href="tel:+380679616421">Безкоштовна консультація</a>
+            <a class="service-article-back" href="../index.html#services"><svg width="48" height="14" viewBox="0 0 48 14" fill="none" aria-hidden="true"><path d="M47 7H2M8 1L2 7l6 6" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg> Усі послуги</a>
           </div>
         </div>
-      </section>
+      </article>
 
       <div class="production-line" data-ticker>
         <div class="production-line__viewport">
@@ -229,53 +245,6 @@
               <span>Екзотичні рослини</span>
               <span>Рослини, що вражають.</span>
               <span>Природа у вашому інтер’єрі.</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <article class="section service-article" id="details" aria-labelledby="details-title">
-        <div class="container">
-          <header class="section-head service-details-head" data-reveal="up">
-            <p class="eyebrow">Про послугу</p>
-            <h2 id="details-title">Асортимент</h2>
-          </header>
-          <div class="service-detail-panel" data-reveal="up">
-            <ul class="service-detail-items">
-              <li>Лимони, мандарини, апельсини та інші цитрусові.</li>
-              <li>Екзотичні плодові дерева.</li>
-              <li>Тропічні та рідкісні рослини.</li>
-              <li>Декоративні й колекційні екземпляри.</li>
-              <li>Незвичайні рослини для дому, офісу та подарунків.</li>
-            </ul>
-          </div>
-          <div class="service-detail-summary" data-reveal="up">
-            <p class="service-summary">Така рослина може стати справжньою окрасою вашого інтер’єру, додати йому індивідуальності, природної краси та особливої атмосфери!</p>
-            <a class="button" href="#contacts">Безкоштовна консультація</a>
-          </div>
-        </div>
-      </article>
-
-      <div class="production-line production-line--reverse" data-ticker>
-        <div class="production-line__viewport">
-          <div class="production-line__track" id="service-related-ticker">
-            <div class="production-line__group">
-              <span>Технічна інвентаризація</span>
-              <span>Оцінка нерухомості</span>
-              <span>Технічне обстеження</span>
-              <span>Нотаріальні послуги</span>
-              <span>Землеустрій та геодезія</span>
-              <span>Дизайн інтер’єру</span>
-              <span>Цитрусові та екзотичні рослини</span>
-            </div>
-            <div class="production-line__group" aria-hidden="true">
-              <span>Технічна інвентаризація</span>
-              <span>Оцінка нерухомості</span>
-              <span>Технічне обстеження</span>
-              <span>Нотаріальні послуги</span>
-              <span>Землеустрій та геодезія</span>
-              <span>Дизайн інтер’єру</span>
-              <span>Цитрусові та екзотичні рослини</span>
             </div>
           </div>
         </div>
@@ -345,6 +314,31 @@
           </div>
         </div>
       </section>
+
+      <div class="production-line production-line--reverse" data-ticker>
+        <div class="production-line__viewport">
+          <div class="production-line__track" id="service-related-ticker">
+            <div class="production-line__group">
+              <span>Технічна інвентаризація</span>
+              <span>Оцінка нерухомості</span>
+              <span>Технічне обстеження</span>
+              <span>Нотаріальні послуги</span>
+              <span>Землеустрій та геодезія</span>
+              <span>Дизайн інтер’єру</span>
+              <span>Цитрусові та екзотичні рослини</span>
+            </div>
+            <div class="production-line__group" aria-hidden="true">
+              <span>Технічна інвентаризація</span>
+              <span>Оцінка нерухомості</span>
+              <span>Технічне обстеження</span>
+              <span>Нотаріальні послуги</span>
+              <span>Землеустрій та геодезія</span>
+              <span>Дизайн інтер’єру</span>
+              <span>Цитрусові та екзотичні рослини</span>
+            </div>
+          </div>
+        </div>
+      </div>
 
       <section class="section contacts" id="contacts" aria-labelledby="contacts-title">
         <img class="contacts-image" src="../img/contacts/background.webp" alt="" width="1600" height="900" loading="lazy" decoding="async" />
