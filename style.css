@@ -4232,3 +4232,180 @@ html {
     transition: none;
   }
 }
+
+/* ========================================
+   UPDATED SERVICES & PARTNERS — 2027-01-02
+======================================== */
+.services-intro .section-text + .section-text {
+  margin-top: 12px;
+}
+
+/* Partners — reuse the original process section and timeline. */
+.partners-legacy-anchor {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.partners .process-card p {
+  overflow-wrap: break-word;
+}
+.partners-footer {
+  margin-top: 34px;
+  text-align: center;
+}
+.partners-footer p {
+  margin: 0 0 22px;
+  color: var(--color-primary);
+  font-size: clamp(16px, 1.5vw, 19px);
+  font-weight: 600;
+  line-height: 1.55;
+}
+.partners-cta {
+  min-width: 0;
+  max-width: 100%;
+  text-align: center;
+  font-size: 12px;
+}
+
+/* Detailed service offerings — readable lists without repeated descriptions. */
+.service-detail-grid .service-detail-block h3 {
+  color: var(--color-primary-dark);
+  font-family: var(--font-heading);
+  font-size: clamp(23px, 2.5vw, 32px);
+  font-weight: 600;
+  line-height: 1.22;
+  letter-spacing: -.035em;
+  margin: 0 0 24px;
+}
+.service-detail-panel {
+  padding: clamp(24px, 3.5vw, 42px);
+  border: 1px solid var(--color-border);
+  border-radius: 24px;
+  background: #fff;
+  box-shadow: 0 8px 24px rgba(7, 55, 125, .045);
+}
+.service-detail-items {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 clamp(26px, 4vw, 52px);
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.service-detail-items li {
+  position: relative;
+  min-width: 0;
+  padding: 16px 0 16px 24px;
+  border-bottom: 1px solid var(--color-border);
+  font-size: clamp(15px, 1.4vw, 18px);
+  line-height: 1.55;
+}
+.service-detail-items li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: calc(16px + .75em);
+  width: 12px;
+  height: 1px;
+  background: var(--color-primary);
+}
+.service-detail-items li:last-child,
+.service-detail-items li:nth-last-child(2):nth-child(odd) {
+  border-bottom: 0;
+}
+.service-details-action {
+  margin-top: 28px;
+  text-align: center;
+}
+.service-details-action .button {
+  max-width: 100%;
+  min-width: 0;
+  text-align: center;
+  font-size: 12px;
+}
+
+@media (max-width: 620px) {
+  .service-detail-panel {
+    border-radius: 18px;
+    padding: 22px;
+  }
+  .partners-cta,
+  .service-details-action .button {
+    width: 100%;
+  }
+  .service-detail-items {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .service-detail-items li {
+    padding-block: 13px;
+  }
+  .service-detail-items li::before {
+    top: calc(13px + .75em);
+  }
+  .service-detail-items li:nth-last-child(2):nth-child(odd) {
+    border-bottom: 1px solid var(--color-border);
+  }
+  .service-detail-items li:last-child {
+    border-bottom: 0;
+  }
+  .service-detail-grid .service-detail-block h3 {
+    font-size: 23px;
+    margin-bottom: 18px;
+  }
+}
+
+/* Keep the new copy consistent in related-service cards. */
+.service-related-card .service-description {
+  margin: 0;
+}
+.service-related-card .service-link {
+  margin-top: auto;
+}
+
+/* FOOTER — Google Business review link */
+.footer-review {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 24px;
+}
+.footer-review strong {
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--color-white);
+}
+.footer-review-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 46px;
+  padding: 12px 20px;
+  border: 1px solid #fff;
+  border-radius: 10px;
+  background: #fff;
+  color: var(--color-primary-dark);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition: border-color .2s ease, background .2s ease;
+}
+.footer-review-link:hover {
+  background: #eaf5fc;
+  border-color: #eaf5fc;
+  color: var(--color-primary-dark);
+}
+@media (max-width: 767px) {
+  .footer-review {
+    align-items: center;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-review-link {
+    transition: none;
+  }
+}
